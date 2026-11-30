@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-11-30
+
+Archived-status awareness for reference architectures.
+
+### Added
+
+- `archived` flag on reference-architecture index entries, with an `archivedNote` recording the point-in-time live-site check. Flagged **Retrieval Augmented Generation (RAG)** (`8063d2`) and **SAP Business Data Cloud powered by SAP AI Core** (`4f7406`), both confirmed archived on the SAP Architecture Center on 2026-11-30.
+
+### Changed
+
+- `SKILL.md` and the output contract now instruct the advisor to add a `**Consideration:**` caveat on any cited reference architecture flagged `archived`, pointing the architect to validate the current successor pattern. Provenance recorded in `SOURCES.md`.
+
 ## [0.3.0] - 2026-11-16
 
 Reference refresh aligned to SAP TechEd 2026 (confirmed GA only), plus Joule Work Desktop support and distribution/contrib improvements.
