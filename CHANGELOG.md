@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-01
+
+Consistent per-layer capability progression.
+
+### Fixed
+
+- The advisor sometimes authored a structured `progression` object for one layer but only prose for another, so some layers showed the progression stepper and others showed plain text. SKILL.md and the output contract now instruct authoring a structured `progression` for every layer that has a maturity ladder, require `today` whenever a current state is known, and require `captions` to cover exactly the shown steps (a misaligned caption set drops the stepper to plain text). Guidance/authoring change only — no renderer change.
+
 ## [0.4.0] - 2026-12-01
 
 Architect deep-dive sections in the brief.

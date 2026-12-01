@@ -32,11 +32,11 @@ Markdown is the single source of truth. A new or materially changed brief is a m
 {
   "ux": {
     "components": [{"name": "Joule", "type": "joule", "status": "Proposed", "note": "Useful interaction and integration to validate"}, {"name": "Chosen work surface", "type": "primary", "note": "scenario-specific role"}],
-    "progression": {"recommended": 3, "target": 5,
-      "captions": {"3": "…", "5": "…"}}
+    "progression": {"today": 1, "recommended": 3, "target": 5,
+      "captions": {"1": "…", "3": "…", "5": "…"}}
   },
   "process": {"agents": [{"name": "Custom Agent", "type": "custom", "note": "what it does"}],
-    "assistants": [], "services": [], "mcp": [], "progression": {"recommended": 2, "target": 4, "captions": {"2": "…", "4": "…"}}},
+    "assistants": [], "services": [], "mcp": [], "progression": {"today": 1, "recommended": 2, "target": 4, "captions": {"1": "…", "2": "…", "4": "…"}}},
   "foundation": {"ai": [], "data": [], "stores": []},
   "platform": {"components": [{"name": "SAP BTP Cloud Foundry / Kyma", "status": "To confirm", "note": "Runtime choice to confirm"}, {"name": "SAP Cloud Logging"}]},
   "external_integrations": [],
@@ -91,7 +91,7 @@ When a `process.agents` or `process.assistants` tile reuses an existing SAP or p
 
 `platform.components` has no fixed service count: put the runtime first, followed by the relevant identity, connectivity, security and operational services in reading order. Select only justified components, keeping unconfirmed choices explicit. The template wraps cards automatically and expands the final row to fill the width; it owns all dimensions and positioning. Development Tooling stays in its side panel immediately above Platform, associated with Process.
 
-Each layer's primary capability ladder may use `progression`: `recommended` and `target` are numbered steps, `today` is optional, and `captions` maps every shown step to non-empty text. Steps accept integers or strings such as `"2a"`; optional `title` names the capability and is text. Set `branched: true` for equal-rank alternatives such as 2a/2b. The renderer retains the Markdown progression when this data is incomplete. Invalid diagram JSON, fields or entries produce a visible review notice while preserving the rest of the brief; correct the source Markdown and republish before handoff.
+Each layer's primary capability ladder may use `progression`: `recommended` and `target` are numbered steps, `today` is the current position (include it whenever a current state is known — omit it only when genuinely unknown), and `captions` maps the shown steps to non-empty text. **`captions` must cover exactly the shown steps — one caption for each of `today` (when set), `recommended` and `target`, and no caption for any other step.** A caption for a step that is not shown, or a shown step missing its caption, makes the per-layer stepper fall back to plain text instead of the progression ladder, so keep them aligned. Steps accept integers or strings such as `"2a"`; optional `title` names the capability and is text. Set `branched: true` for equal-rank alternatives such as 2a/2b. The renderer retains the Markdown progression when this data is incomplete. Invalid diagram JSON, fields or entries produce a visible review notice while preserving the rest of the brief; correct the source Markdown and republish before handoff.
 
 ### Optional deep-dive fields
 
