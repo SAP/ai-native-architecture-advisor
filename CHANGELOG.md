@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-01
+
+Architect deep-dive sections in the brief.
+
+### Added
+
+- **Architect deep-dive** rendered below the brief: **Build vs. Reuse**, **Validation Checklist** (interactive — checkable items with live completion and a progress ring), **Integration & Landscape**, **Component Responsibilities**, and **Progression Detail**. Each is data-driven from the `architecture_diagram` block.
+- Optional deep-dive fields on diagram components and `progression` (`role`, `inputs`, `boundary`, `checkpoint`, `autonomy`, `adopt`, `extend`, `capabilities`, `output`, `exposes`, `apis`, `calls`, `auth`, `runtime`, `icon`; per-step `adds`/`enables` and layer `gap`). All optional and backward-compatible — a brief without them renders exactly as before, and the advisor marks any field it cannot ground as `TO SOURCE` rather than fabricating it.
+- `SKILL.md` and the output contract instruct the advisor to author these fields from the catalogues, service directory, layer cards and North Star control rules, applying the existing never-fabricate rule.
+- `design/architect-deep-dive/` — design reference (spike source, rendered example, README + data spec) for the sections.
+
 ## [0.3.2] - 2026-12-01
 
 Fix the Existing SAP & Partner Capabilities card strip not rendering.
