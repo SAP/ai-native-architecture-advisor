@@ -93,6 +93,26 @@ When a `process.agents` or `process.assistants` tile reuses an existing SAP or p
 
 Each layer's primary capability ladder may use `progression`: `recommended` and `target` are numbered steps, `today` is optional, and `captions` maps every shown step to non-empty text. Steps accept integers or strings such as `"2a"`; optional `title` names the capability and is text. Set `branched: true` for equal-rank alternatives such as 2a/2b. The renderer retains the Markdown progression when this data is incomplete. Invalid diagram JSON, fields or entries produce a visible review notice while preserving the rest of the brief; correct the source Markdown and republish before handoff.
 
+### Optional deep-dive fields
+
+These optional fields let the renderer show an **architect deep-dive** (Build vs Reuse, Component Responsibilities, Integration & Landscape, Progression Detail) with grounded per-component detail instead of placeholders. Every field is optional and backward-compatible: a diagram without them renders exactly as before. **Author a field only when you can ground it** (from the AI catalogues, service directory, the layer cards, North Star control rules, or the use case itself). **Omit any field you cannot ground** — the renderer then shows a `TO SOURCE` marker rather than a fabricated value. Never copy a field's value across components; each is specific to its component. Customer-landscape specifics you cannot know (exact released APIs in their system, the CF-vs-Kyma choice, entitlements) are legitimately omitted → `TO SOURCE`.
+
+On a `process.agents` / `process.assistants` entry:
+
+- `role` (text): one line — what this component does in this solution. Source: the catalogue record's description for a reused capability; the use case for a custom one.
+- `inputs` (text): what it reads/consumes. Source: the Process services/data it uses.
+- `boundary` (text): what it must **not** do autonomously — the deterministic line (e.g. "Must not commit schedules autonomously; schedule commits require explicit approval"). Source: the North Star deterministic-control rules applied to this component's responsibility.
+- `checkpoint` (text): the human review/approval point and role (e.g. "Dispatcher reviews and approves the schedule").
+- `autonomy` (text): one of `reason`, `propose`, `act-within-limits` — derived from the component's documented capability, never from its name.
+- For a **reused** capability (`status` Reuse/Extend): `adopt` (array of text) — ordered adoption steps (validate entitlement, connect data, map outputs); `extend` (`{status, text}`) where `status` is `none`, `conditional` or `required` and `text` explains.
+- For a **net-new custom** component: `capabilities` (array of text) — key capabilities; `output` (text) — expected output. For Integration, a custom agent may carry `calls` (`{mcp, apis}`), `auth` (`{flow, status}`) and `runtime` (`{value, status}`), where `status` is `grounded` or `to-source`.
+- `icon` (text): optional icon key; omit to let the renderer choose.
+
+On a `process.mcp` entry (an MCP server): `exposes` (text) — the governed tools it exposes; `apis` (text) — the underlying released SAP services it invokes; plus `auth`, `runtime`, `boundary` as above. Use direction-correct language: an agent **calls** the MCP server; the server **exposes** tools and **invokes** services.
+
+On a layer's `progression` object: `adds` and `enables` are objects keyed by the same step numbers as `captions`, each value a one-line text (`adds` = the capability that rung introduces; `enables` = the prerequisite/trigger, from the layer card). `gap` is `{rec, ns}` — one line each on what is needed to reach the recommended step and the North Star. Source: the layer card's ladder reasoning.
+
+
 ## Related reference architectures
 
 When useful patterns are selected, add `## Related Reference Architectures` after the Solution Stack as an ordered Markdown list. Each item starts with a linked architecture title, followed by what it does, why it fits and its limitations/adaptations. Keep each item a single paragraph so the renderer preserves the authored order and explanation. Omit this section when no pattern fits.
