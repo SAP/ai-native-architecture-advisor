@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-01
+
+Fix the Existing SAP & Partner Capabilities card strip not rendering.
+
+### Fixed
+
+- The brief renderer swept the closing horizontal rule and the "Validate before using" disclaimer blockquote into the body of the last tail section, so **Existing SAP & Partner Capabilities** (authored last per the output contract) failed the single-token body check and fell back to raw Markdown instead of its card strip. Section bodies now drop trailing `hr`/`blockquote` artifacts (`trimSectionBody`), so the section cards like Related Reference Architectures regardless of document order.
+
 ## [0.3.1] - 2026-11-30
 
 Archived-status awareness for reference architectures.
