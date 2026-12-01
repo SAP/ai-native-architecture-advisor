@@ -1370,6 +1370,18 @@ SPDX-License-Identifier: Apache-2.0
       return tokens.length;
     }
 
+    // A tail section that is the last in the document runs to EOF, so the closing
+    // horizontal rule and the "Validate before using" disclaimer blockquote get
+    // swept into its body. Drop those trailing artifacts so the last carded
+    // section (e.g. Existing SAP & Partner Capabilities) parses like the others.
+    function trimSectionBody(body) {
+      const trimmed = body.slice();
+      while (trimmed.length && (trimmed[trimmed.length - 1].type === "hr" || trimmed[trimmed.length - 1].type === "blockquote")) {
+        trimmed.pop();
+      }
+      return trimmed;
+    }
+
     function sectionHtml(tokens, headingIndex, stopDepth) {
       return renderTokens(tokens.slice(headingIndex + 1, sectionEnd(tokens, headingIndex, stopDepth)));
     }
@@ -1613,7 +1625,7 @@ SPDX-License-Identifier: Apache-2.0
       let relatedArchitectures = [];
       const relatedIndex = tailHeadingIndexes.find(index => normalize(flattenTokenText(tokens[index].tokens)) === normalize("Related Reference Architectures"));
       if (relatedIndex !== undefined) {
-        const body = tokens.slice(relatedIndex + 1, sectionEnd(tokens, relatedIndex, 2)).filter(token => token.type !== "space");
+        const body = trimSectionBody(tokens.slice(relatedIndex + 1, sectionEnd(tokens, relatedIndex, 2)).filter(token => token.type !== "space"));
         const list = body.length === 1 && body[0].type === "list" && body[0].ordered ? body[0] : null;
         if (list) {
           const selections = list.items.map(item => {
@@ -1638,7 +1650,7 @@ SPDX-License-Identifier: Apache-2.0
       let existingCapabilities = [];
       const existingIndex = tailHeadingIndexes.find(index => normalize(flattenTokenText(tokens[index].tokens)) === normalize("Existing SAP & Partner Capabilities"));
       if (existingIndex !== undefined) {
-        const body = tokens.slice(existingIndex + 1, sectionEnd(tokens, existingIndex, 2)).filter(token => token.type !== "space");
+        const body = trimSectionBody(tokens.slice(existingIndex + 1, sectionEnd(tokens, existingIndex, 2)).filter(token => token.type !== "space"));
         const list = body.length === 1 && body[0].type === "list" && body[0].ordered ? body[0] : null;
         if (list) {
           const selections = list.items.map(item => {
