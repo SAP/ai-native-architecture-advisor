@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-03
+
+### Fixed
+
+- Build vs. Reuse no longer miscategorises SAP-provided infrastructure as net-new engineering. An MCP entry (e.g. an Integration Suite MCP Gateway) with no reuse status was being swept into the "Build — net-new" column and then asked for `capabilities`/`output` it has no business having — showing a spurious "To confirm". A component now counts as net-new only when it is genuinely custom (custom-typed, or an agent/MCP whose status marks it proposed/custom). Integration & Landscape badges such a component **SAP** rather than **Custom**.
+
 ## [0.4.4] - 2026-12-03
 
 Deep-dive fields now ground more fully, ask before defaulting to a placeholder, and the placeholder reads as an action.

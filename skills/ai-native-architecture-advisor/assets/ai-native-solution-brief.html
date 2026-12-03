@@ -1246,6 +1246,7 @@ SPDX-License-Identifier: Apache-2.0
     .deep-wrap .il-icon{display:inline-flex;width:50px;height:50px;border-radius:12px;background:#EAF2FF;color:#2563EB;align-items:center;justify-content:center;margin-bottom:12px}
     .deep-wrap .il-title{font-size:19px;font-weight:600;color:#1D2939;line-height:1.25}
     .deep-wrap .il-badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:#2563EB;background:#EAF2FF;padding:2px 8px;border-radius:5px;vertical-align:middle;margin-left:4px}
+    .deep-wrap .il-badge-sap{color:#18865A;background:#E7F4EE}
     .deep-wrap .il-desc{font-size:14px;color:#667085;line-height:1.5;margin-top:8px}
     .deep-wrap .il-right{padding:6px 22px}
     .deep-wrap .il-row{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:14px 0;align-items:start}
@@ -2320,8 +2321,16 @@ SPDX-License-Identifier: Apache-2.0
         const isExperience = t => t.type === "joule" || (t.group === "ux");
         const reuse = T.filter(t => isReuse(t) && !isExperience(t));
         const experience = T.filter(isExperience);
-        const build = T.filter(t => !isReuse(t) && !isExperience(t) &&
-          ((t.type === "custom") || t.group === "mcp" || (t.group === "agent" && /custom|proposed/i.test(t.status || ""))));
+        // Net-new engineering = genuinely custom components: a custom-typed tile, or an
+        // agent/MCP whose status marks it proposed/custom/build. SAP-provided infrastructure
+        // (e.g. an Integration Suite MCP Gateway) and connected business systems are NOT
+        // net-new just because they lack a reuse status — they must not land here and be
+        // asked for capabilities/output they don't have.
+        const isBuild = t => !isReuse(t) && !isExperience(t) && (
+          t.type === "custom" ||
+          ((t.group === "agent" || t.group === "mcp") && /custom|proposed|build|net-new/i.test(t.status || ""))
+        );
+        const build = T.filter(isBuild);
 
         const actionOf = t => {
           const s = (t.status || "").toLowerCase();
@@ -2527,10 +2536,16 @@ SPDX-License-Identifier: Apache-2.0
           }
           const boundaryHtml = t.boundary ? esc(t.boundary) : TS;
           const desc = t.role ? esc(t.role) : (t.note ? esc(t.note) : "");
+          // Badge reflects what the component is: a genuinely custom-built piece vs. SAP-provided
+          // infrastructure (e.g. an Integration Suite MCP Gateway) that is configured, not engineered.
+          const isCustomComp = t.type === "custom" || /custom|proposed|build|net-new/i.test(t.status || "");
+          const badge = isCustomComp
+            ? `<span class="il-badge">Custom</span>`
+            : `<span class="il-badge il-badge-sap">SAP</span>`;
           return `<div class="il-card">
             <div class="il-left">
               <span class="il-icon">${svgGlyph(iconKind)}</span>
-              <div class="il-title">${esc(t.name)} <span class="il-badge">Custom</span></div>
+              <div class="il-title">${esc(t.name)} ${badge}</div>
               <div class="il-desc">${desc}</div>
             </div>
             <div class="il-right">
