@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-03
+
+Joule Work Desktop build now publishes the shareable HTML brief.
+
+### Changed
+
+- The Joule Work Desktop (JWD) skill now produces the same self-contained HTML brief as the Claude Code / Codex build, in addition to its native `render_ui` cards. It authors the `architecture_diagram` block (with the deep-dive fields), writes the Markdown brief, and runs a bundled publisher. The JWD skill folder now carries its own `scripts/publish-brief.mjs` + `assets/` (template, `marked.umd.js`), so it resolves standalone when side-loaded — no sibling folder or repo clone needed. `allowed-tools` gains `write_file` and `execute`; the earlier "no files / no HTML / no `architecture_diagram`" rules are removed.
+- Synced the JWD references to the current contract: added the deep-dive field spec and the tightened per-layer progression rule to its output contract, and the archived-reference-architecture flags (RAG, BDC) to its ref-arch index.
+
 ## [0.4.1] - 2026-12-01
 
 Consistent per-layer capability progression.
