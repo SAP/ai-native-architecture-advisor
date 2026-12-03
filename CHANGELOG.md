@@ -9,13 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.4.4] - 2026-12-03
 
-Deep-dive fields now ground more fully — fewer `TO SOURCE` gaps.
+Deep-dive fields now ground more fully, ask before defaulting to a placeholder, and the placeholder reads as an action.
 
 ### Changed
 
 - Reworked the deep-dive authoring guidance (SKILL.md, both builds) into an explicit per-section checklist so none are silently skipped: every agent/assistant (reused *and* custom) gets the full responsibility set, every custom agent reaching business systems gets `calls`/`auth`/`runtime`, every MCP server its fields, and every layer `progression` its `adds`/`enables`/`gap`.
-- Clarified in the output contract that `boundary`, `checkpoint` and `autonomy` are **always derivable** from the North Star deterministic-control rules (they are reasoned, not looked up) and must be authored for every agent — only `inputs` may legitimately be `TO SOURCE` when a reused agent's consumed data is not in the bundled sources.
+- Clarified in the output contract that `boundary`, `checkpoint` and `autonomy` are **always derivable** from the North Star deterministic-control rules (they are reasoned, not looked up) and must be authored for every agent — only `inputs` may legitimately be deferred when a reused agent's consumed data is not in the bundled sources.
 - Added an `Enables (prerequisite)` column to the Process, User Experience and Foundation layer-card ladders, giving the advisor concrete source material to ground each `progression.adds`/`enables` instead of leaving them empty.
+- **Ask before deferring.** The advisor now asks the material, askable landscape unknowns (target runtime Cloud Foundry vs. Kyma, identity/authentication approach, which systems/APIs are available) in one batch before producing the brief — even when the brief was requested directly — instead of defaulting them to a placeholder. A field is only left open after the user answers "unknown" or declines.
+- **Clearer placeholder.** Renamed the ungrounded-field marker from `TO SOURCE` to **`To confirm`**, and the runtime/auth placeholders now name the specific decision (e.g. "confirm the target runtime (Cloud Foundry or Kyma)") so the architect sees an action, not a tool gap.
 
 ## [0.4.3] - 2026-12-03
 

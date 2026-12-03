@@ -35,6 +35,8 @@ Ask only what the supplied context has not established and the proposed architec
 
 For discussion or review-only requests, answer in chat. When the user requests a solution proposal or brief, follow the deliverable workflow below, not just a verbal/chat summary: confirm the output location if needed, then create the Markdown and HTML. If output intent is unclear, offer the brief once the direction is established rather than extending discovery.
 
+**Ask the material landscape questions before producing the brief — even when the brief was requested directly.** A direct "give me the brief" is not licence to skip discovery and default every unresolved landscape choice to `TO SOURCE`. Before building, ask the small set of **material, askable** unknowns whose answers change the architecture and would otherwise become `TO SOURCE` placeholders — most commonly: the **target runtime (SAP BTP Cloud Foundry vs. Kyma)**, the **identity/authentication approach** (e.g. principal propagation vs. technical user), and **which business systems/APIs are available** in the landscape. Ask these together in one batch (use a structured question tool when available). Only after the user answers — or says "unknown" / declines — do unresolved ones become `TO SOURCE` / `Pending confirmation`. Reserve `TO SOURCE` for what genuinely cannot be resolved by asking (exact token scopes, a customer's internal API identifiers), never as a substitute for a question you could have asked.
+
 ## SAP design boundaries
 
 - Route every **solution-controlled LLM call**, including orchestration/routing calls, through **generative AI hub in SAP AI Core**. Consume SAP-managed embedded AI through its supported product interface; do not invent control over its internal model calls.
