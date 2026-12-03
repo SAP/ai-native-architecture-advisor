@@ -14,12 +14,14 @@ When human decisions, handoffs or long-running coordination matter, establish th
 
 *To what extent are AI capabilities and agents used in the business process?* Shown openly in the brief with scenario captions.
 
-| Step | Capability step | Example |
-|---|---|---|
-| 1 | SAP Business AI embedded in the application | The app classifies, summarizes, predicts, or recommends; the user decides and completes the process. Uses at least one SAP Business AI service. |
-| 2 | A custom agent inside or triggered from the application | An agent checks missing data, enriches a record, prepares a recommendation, drafts a follow-up. |
-| 3 | Joule triggers custom agents in the user workflow | The user asks Joule to process an invoice or start an approval; Joule invokes one or more collaborating custom agents. |
-| 4 | Joule coordinates custom and SAP agents across processes | Joule coordinates custom agents plus relevant SAP agents (procurement, finance, supply chain) across SAP business processes. |
+| Step | Capability step | Example | Enables (prerequisite to reach this step) |
+|---|---|---|---|
+| 1 | SAP Business AI embedded in the application | The app classifies, summarizes, predicts, or recommends; the user decides and completes the process. Uses at least one SAP Business AI service. | Existing application entitlement and its embedded SAP Business AI features. |
+| 2 | A custom agent inside or triggered from the application | An agent checks missing data, enriches a record, prepares a recommendation, drafts a follow-up. | A built/custom agent and governed MCP access over the needed business operations. |
+| 3 | Joule triggers custom agents in the user workflow | The user asks Joule to process an invoice or start an approval; Joule invokes one or more collaborating custom agents. | Joule entitlement plus the custom agent registered as a Joule skill/agent. |
+| 4 | Joule coordinates custom and SAP agents across processes | Joule coordinates custom agents plus relevant SAP agents (procurement, finance, supply chain) across SAP business processes. | Agent Gateway / A2A coordination and the relevant SAP domain agents available in the landscape. |
+
+The `Capability step` column is the "what it adds" at each rung; the `Enables` column is the prerequisite to reach it — author a layer's `progression.adds` / `progression.enables` from these, adapted to the scenario.
 
 ## 2.2 Application and agent development
 

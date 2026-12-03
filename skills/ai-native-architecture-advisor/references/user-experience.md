@@ -12,13 +12,15 @@ Fiori applications remain first-class for specialist views, detailed screens, ad
 
 *To what extent is Joule becoming the engagement layer for this scenario's work?* These levels are shown openly in the brief with scenario-specific captions.
 
-| Step | Engagement step | Example |
-|---|---|---|
-| 1 | Custom Fiori application with embedded AI | A Fiori transaction shows AI suggestions (classification, summarization, prediction) and can trigger a custom agent from a button. A valid rung — and the right *recommendation* when the interaction doesn't fit Joule. |
-| 2 | Joule for read-only, support, or insight | A clerk checks status, asks questions, or views analytics in Joule; entry and approvals stay in the app. |
-| 3 | Joule for bounded transactional actions | A clerk uploads a PDF invoice in Joule; a custom agent performs one bounded action (extract, check, post or return an exception). |
-| 4 | Joule as primary interface for the main workflow | Upload, match, and post-or-escalate run through Joule end to end; the clerk makes judgment calls; Fiori keeps the deep screens. |
-| 5 | Joule as primary engagement across the whole process | Analytics, transactions, approvals, exceptions, and follow-up all engage through Joule; Fiori remains for specialist/admin views. |
+| Step | Engagement step | Example | Enables (prerequisite to reach this step) |
+|---|---|---|---|
+| 1 | Custom Fiori application with embedded AI | A Fiori transaction shows AI suggestions (classification, summarization, prediction) and can trigger a custom agent from a button. A valid rung — and the right *recommendation* when the interaction doesn't fit Joule. | Existing Fiori app with its embedded SAP Business AI features. |
+| 2 | Joule for read-only, support, or insight | A clerk checks status, asks questions, or views analytics in Joule; entry and approvals stay in the app. | Joule entitlement and the relevant read/insight integration. |
+| 3 | Joule for bounded transactional actions | A clerk uploads a PDF invoice in Joule; a custom agent performs one bounded action (extract, check, post or return an exception). | Joule plus a custom agent exposed as a Joule skill with governed action access. |
+| 4 | Joule as primary interface for the main workflow | Upload, match, and post-or-escalate run through Joule end to end; the clerk makes judgment calls; Fiori keeps the deep screens. | The agent covering the main workflow end to end, with approvals/exceptions wired through Joule. |
+| 5 | Joule as primary engagement across the whole process | Analytics, transactions, approvals, exceptions, and follow-up all engage through Joule; Fiori remains for specialist/admin views. | Broad agent coverage across the process and enterprise roll-out of Joule as the primary surface. |
+
+The `Engagement step` column is the "what it adds" at each rung; the `Enables` column is the prerequisite to reach it — author a layer's `progression.adds` / `progression.enables` from these, adapted to the scenario.
 
 ## Joule Work — the AI-first workspace
 

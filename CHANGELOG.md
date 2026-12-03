@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-03
+
+Deep-dive fields now ground more fully — fewer `TO SOURCE` gaps.
+
+### Changed
+
+- Reworked the deep-dive authoring guidance (SKILL.md, both builds) into an explicit per-section checklist so none are silently skipped: every agent/assistant (reused *and* custom) gets the full responsibility set, every custom agent reaching business systems gets `calls`/`auth`/`runtime`, every MCP server its fields, and every layer `progression` its `adds`/`enables`/`gap`.
+- Clarified in the output contract that `boundary`, `checkpoint` and `autonomy` are **always derivable** from the North Star deterministic-control rules (they are reasoned, not looked up) and must be authored for every agent — only `inputs` may legitimately be `TO SOURCE` when a reused agent's consumed data is not in the bundled sources.
+- Added an `Enables (prerequisite)` column to the Process, User Experience and Foundation layer-card ladders, giving the advisor concrete source material to ground each `progression.adds`/`enables` instead of leaving them empty.
+
 ## [0.4.3] - 2026-12-03
 
 ### Fixed

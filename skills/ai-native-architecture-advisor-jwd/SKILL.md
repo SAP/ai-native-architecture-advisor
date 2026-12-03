@@ -102,7 +102,13 @@ In this build you deliver the brief **both** as native Joule cards (for immediat
 
 **Rules for this build:**
 
-- **Author the `architecture_diagram` block.** Write the ```architecture_diagram``` JSON exactly as the output contract specifies, including the [optional deep-dive fields](references/output-contract.md#optional-deep-dive-fields) (`role`, `inputs`, `boundary`, `checkpoint`, `autonomy`, `adopt`, `extend`, `capabilities`, `output`, `exposes`, `apis`, per-step `adds`/`enables`, layer `gap`) grounded from the catalogues, service directory, layer cards and North Star control rules. Omit any field you cannot ground (the renderer shows `TO SOURCE`). This block drives the HTML renderer's layer diagram and the architect deep-dive sections.
+- **Author the `architecture_diagram` block — with all deep-dive fields, every component.** Write the ```architecture_diagram``` JSON as the output contract specifies, including the [optional deep-dive fields](references/output-contract.md#optional-deep-dive-fields). These are **expected, not optional extras** — for a concrete use case you can almost always ground them from the catalogues, service directory, layer cards and North Star control rules. Work the checklist so none are dropped:
+  - **Every agent/assistant (reused *and* custom):** `role`, `inputs`, `boundary`, `checkpoint`, `autonomy`. Reused capabilities get the full responsibility set too, plus `adopt`/`extend`; custom components add `capabilities`/`output`.
+  - **Every custom agent reaching business systems:** `calls` (`{mcp, apis}`), `auth` (`{flow, status}`), `runtime` (`{value, status}`).
+  - **Every MCP server:** `exposes`, `apis`, `auth`, `runtime`, `boundary`.
+  - **Every layer with a `progression`:** per-step `adds` and `enables`, and a layer `gap` (`{rec, ns}`) — never leave these empty after authoring the steps/captions.
+
+  Omit a field only when you genuinely cannot ground it (a customer-landscape specific → `TO SOURCE`); do not leave a groundable field blank out of brevity. This block drives the HTML renderer's layer diagram and the architect deep-dive sections.
 - **Write the Markdown brief and publish the HTML.** After the cards, write `<slug>-solution-brief.md` and run the bundled publisher (this skill folder carries its own copy) to produce the shareable `<slug>-solution-brief.html`.
 - The brief is delivered as **Joule native cards** (`render_ui`) for review, a **published HTML file** for sharing, and optionally a persistent **Space**.
 
