@@ -12,7 +12,7 @@ metadata:
   author: Aryan Raj Sinha
   version: 1.0.0
   tags: sap ai architecture advisor north-star
-allowed-tools: web_search render_ui create_space add_card_to_space list_spaces get_space
+allowed-tools: web_search render_ui create_space add_card_to_space list_spaces get_space write_file execute
 ---
 
 # AI Native Architecture Advisor (Joule Work Desktop)
@@ -98,16 +98,15 @@ The agent selects and ranks reference architectures by scenario fit, constraints
 
 ## Delivering the brief in Joule
 
-This section **replaces** the file-writing and HTML-publishing workflow of the Claude Code / Codex build. The *content and section structure* are still governed by [the output contract](references/output-contract.md) — read it before producing a brief — but in Joule you deliver through native UI, never files.
+In this build you deliver the brief **both** as native Joule cards (for immediate in-chat review) **and** as a self-contained HTML file (the shareable artifact, identical to the Claude Code / Codex build). The *content and section structure* are governed by [the output contract](references/output-contract.md) — read it before producing a brief.
 
-**Hard rules for this build:**
+**Rules for this build:**
 
-- **Do not write files.** There is no `write_file`, no terminal/execute, no local output collection, no `README.md` index, no `.gitignore` step. Those parts of the output contract's *Workspace & Publishing* section do not apply here.
-- **Do not generate HTML** and **do not run the Node.js publisher** (`publish-brief.mjs`). Ignore the contract's *Publish* subsection.
-- **Do not emit the `architecture_diagram` block.** The output contract's ```architecture_diagram``` JSON is only meaningful to the Node.js HTML publisher, which this build does not run. It has no renderer in Joule chat and must be excluded entirely — do not put it in any inline text, and do not describe or explain it to the user. The four-layer architecture is conveyed through the per-layer object-list cards instead.
-- The brief is delivered as **Joule native cards** (`render_ui`), optionally persisted as a **Space**.
+- **Author the `architecture_diagram` block.** Write the ```architecture_diagram``` JSON exactly as the output contract specifies, including the [optional deep-dive fields](references/output-contract.md#optional-deep-dive-fields) (`role`, `inputs`, `boundary`, `checkpoint`, `autonomy`, `adopt`, `extend`, `capabilities`, `output`, `exposes`, `apis`, per-step `adds`/`enables`, layer `gap`) grounded from the catalogues, service directory, layer cards and North Star control rules. Omit any field you cannot ground (the renderer shows `TO SOURCE`). This block drives the HTML renderer's layer diagram and the architect deep-dive sections.
+- **Write the Markdown brief and publish the HTML.** After the cards, write `<slug>-solution-brief.md` and run the bundled publisher (this skill folder carries its own copy) to produce the shareable `<slug>-solution-brief.html`.
+- The brief is delivered as **Joule native cards** (`render_ui`) for review, a **published HTML file** for sharing, and optionally a persistent **Space**.
 
-**Step 1 — Go directly to cards. Skip the markdown document.** In Joule, `render_ui` cards ARE the brief. Do NOT write a full Markdown Solution Brief in chat before rendering cards — that produces a redundant wall of text followed separately by cards that already contain the same structured information. Open with a single sentence acknowledging the direction (e.g. "Here's the solution brief — 10 cards, status Draft."), then immediately fire all cards in one parallel tool-call turn (Step 2). The output contract still governs the SECTIONS and their content/order — you are simply delivering them as cards, not as a prose document.
+**Step 1 — Go directly to cards. Skip the inline markdown document.** In Joule, `render_ui` cards ARE the in-chat brief. Do NOT write a full Markdown Solution Brief as a prose wall in chat before rendering cards. Open with a single sentence acknowledging the direction (e.g. "Here's the solution brief — 10 cards, status Draft."), then immediately fire all cards in one parallel tool-call turn (Step 2). (The Markdown file in Step 4 is written to disk for the publisher, not printed into chat.) The output contract still governs the SECTIONS and their content/order.
 
 **Step 2 — Render rich cards.** Use `render_ui` to make the brief scannable.
 
@@ -138,6 +137,18 @@ Map sections to object-list data shapes:
 - Size guidance: Executive Summary cards → L, Layer cards → L, Solution Stack → XL, Progression → L, Open Items → L, Reference Architectures → L.
 - Only create or update the Space when the user wants it persisted; otherwise the inline cards are the deliverable.
 
-**Status & revision discipline (unchanged from the contract).** A new or materially changed proposal is **Draft**; **Accepted** requires explicit user approval. Keep the prose, the component list, the progression and the reasoning aligned — when the direction changes, update all of them together. Because there is no reasoning-log file here, maintain the decision rationale **in the conversation**: confirmed facts, assumptions, recommendations versus user decisions, open questions, and bundled-source dates / validation gaps (including anything you confirmed via `web_search`). When the user asks *why*, answer from that running rationale. If the user wants the rationale persisted, add it as a **Reasoning** card to the Space.
+**Step 4 — Publish the shareable HTML.** After the cards (and any Space), write the Markdown brief and run the bundled publisher to produce the self-contained HTML — the same artifact the Claude Code / Codex build produces, openable from `file://` and shareable.
+
+- Confirm the output location (suggest `<user-workspace>/SAP AI Native Solutions/<slug>/`); write `<slug>-solution-brief.md` there with `write_file`, including the `architecture_diagram` block.
+- Run the publisher that ships inside this skill folder (it carries its own `assets/` and `scripts/`, so it resolves standalone):
+
+  ```
+  node "<this-skill-folder>/scripts/publish-brief.mjs" --brief "<output-folder>/<slug>-solution-brief.md"
+  ```
+
+  Omit `--open` — the Joule sandbox blocks `open`/`osascript`. The publisher writes `<slug>-solution-brief.html` beside the Markdown; tell the user the file path so they can open it manually.
+- If `execute` or Node is unavailable in the session, say so and hand off the cards (and Space) as the deliverable rather than failing silently.
+
+**Status & revision discipline (unchanged from the contract).** A new or materially changed proposal is **Draft**; **Accepted** requires explicit user approval. Keep the prose, the component list, the progression and the reasoning aligned — when the direction changes, update all of them together. The decision rationale lives in a `<slug>-reasoning-log.md` beside the brief (as in the other build) and/or the conversation: confirmed facts, assumptions, recommendations versus user decisions, open questions, and bundled-source dates / validation gaps (including anything you confirmed via `web_search`). When the user asks *why*, answer from that rationale. If the user wants it persisted in Joule too, add it as a **Reasoning** card to the Space.
 
 Remind the user that AI can hallucinate and the proposal needs validation against current SAP documentation and their landscape before use.

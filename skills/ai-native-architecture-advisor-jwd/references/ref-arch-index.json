@@ -3,6 +3,7 @@
   "note": "Bundled AI and Data discovery snapshot: entries tagged AI & Machine Learning or Data & Analytics, including cross-domain entries. Not full implementation guides or current availability evidence. Source and diagram URLs are provenance links only; runtime never fetches them. Maintainers update the snapshot deliberately through repository releases. Diagram-check dates describe historical URL checks, not catalogue freshness or locally bundled image coverage.",
   "capturedAt": "2026-08-04",
   "diagramsCheckedAt": null,
+  "archivedNote": "The `archived` flag on an entry reflects a dated check of SAP's live Architecture Center page for that pattern; an entry without the flag was not observed archived at that check. This is a point-in-time snapshot, not continuous verification. Last checked 2026-11-30.",
   "entries": [
     {
       "slug": "d764f7",
@@ -304,7 +305,8 @@
         "SAP HANA Cloud",
         "SAP Joule"
       ],
-      "diagramCheckedAt": "2026-09-18"
+      "diagramCheckedAt": "2026-09-18",
+      "archived": true
     },
     {
       "slug": "39eb58",
@@ -508,7 +510,8 @@
         "SAP HANA Cloud",
         "SAP S/4HANA"
       ],
-      "diagramCheckedAt": "2026-09-18"
+      "diagramCheckedAt": "2026-09-18",
+      "archived": true
     },
     {
       "slug": "9efadc",
