@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-03
+
+### Fixed
+
+- JWD SKILL.md: removed a stale preamble note that still said "no file output, no Node.js publisher" — it contradicted the v0.4.2 publish step and could lead the model to skip HTML output. The note now describes the hybrid cards + HTML-publish workflow. Also clarified that `<this-skill-folder>` in the publish command resolves from the Skill Resources section of the system context.
+
 ## [0.4.2] - 2026-12-03
 
 Joule Work Desktop build now publishes the shareable HTML brief.
