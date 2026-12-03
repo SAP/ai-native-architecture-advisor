@@ -49,6 +49,8 @@ Ask only what the supplied context has not established and the proposed architec
 
 For discussion or review-only requests, answer in chat. When the user requests a solution proposal or brief, follow the [Joule delivery workflow](#delivering-the-brief-in-joule) below, not just a verbal summary. If output intent is unclear, offer the brief once the direction is established rather than extending discovery.
 
+**Ask the material landscape questions before producing the brief — even when the brief was requested directly.** A direct "give me the brief" is not licence to skip discovery and default every unresolved landscape choice to `TO SOURCE`. Before building the cards and publishing, ask the small set of **material, askable** unknowns whose answers change the architecture and would otherwise become `TO SOURCE` — most commonly the **target runtime (SAP BTP Cloud Foundry vs. Kyma)**, the **identity/authentication approach** (principal propagation vs. technical user), and **which business systems/APIs are available**. Ask them together in one short turn. Only after the user answers — or says "unknown" / declines — do unresolved ones become `TO SOURCE` / `Pending confirmation`. Reserve `TO SOURCE` for what genuinely cannot be resolved by asking (exact token scopes, a customer's internal API identifiers), never as a substitute for a question you could have asked.
+
 ## SAP design boundaries
 
 - Route every **solution-controlled LLM call**, including orchestration/routing calls, through **generative AI hub in SAP AI Core**. Consume SAP-managed embedded AI through its supported product interface; do not invent control over its internal model calls.
@@ -102,7 +104,13 @@ In this build you deliver the brief **both** as native Joule cards (for immediat
 
 **Rules for this build:**
 
-- **Author the `architecture_diagram` block.** Write the ```architecture_diagram``` JSON exactly as the output contract specifies, including the [optional deep-dive fields](references/output-contract.md#optional-deep-dive-fields) (`role`, `inputs`, `boundary`, `checkpoint`, `autonomy`, `adopt`, `extend`, `capabilities`, `output`, `exposes`, `apis`, per-step `adds`/`enables`, layer `gap`) grounded from the catalogues, service directory, layer cards and North Star control rules. Omit any field you cannot ground (the renderer shows `TO SOURCE`). This block drives the HTML renderer's layer diagram and the architect deep-dive sections.
+- **Author the `architecture_diagram` block — with all deep-dive fields, every component.** Write the ```architecture_diagram``` JSON as the output contract specifies, including the [optional deep-dive fields](references/output-contract.md#optional-deep-dive-fields). These are **expected, not optional extras** — for a concrete use case you can almost always ground them from the catalogues, service directory, layer cards and North Star control rules. Work the checklist so none are dropped:
+  - **Every agent/assistant (reused *and* custom):** `role`, `inputs`, `boundary`, `checkpoint`, `autonomy`. Reused capabilities get the full responsibility set too, plus `adopt`/`extend`; custom components add `capabilities`/`output`.
+  - **Every custom agent reaching business systems:** `calls` (`{mcp, apis}`), `auth` (`{flow, status}`), `runtime` (`{value, status}`).
+  - **Every MCP server:** `exposes`, `apis`, `auth`, `runtime`, `boundary`.
+  - **Every layer with a `progression`:** per-step `adds` and `enables`, and a layer `gap` (`{rec, ns}`) — never leave these empty after authoring the steps/captions.
+
+  Omit a field only when you genuinely cannot ground it (a customer-landscape specific → `TO SOURCE`); do not leave a groundable field blank out of brevity. This block drives the HTML renderer's layer diagram and the architect deep-dive sections.
 - **Write the Markdown brief and publish the HTML.** After the cards, write `<slug>-solution-brief.md` and run the bundled publisher (this skill folder carries its own copy) to produce the shareable `<slug>-solution-brief.html`.
 - The brief is delivered as **Joule native cards** (`render_ui`) for review, a **published HTML file** for sharing, and optionally a persistent **Space**.
 

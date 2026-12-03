@@ -101,9 +101,11 @@ On a `process.agents` / `process.assistants` entry:
 
 - `role` (text): one line — what this component does in this solution. Source: the catalogue record's description for a reused capability; the use case for a custom one.
 - `inputs` (text): what it reads/consumes. Source: the Process services/data it uses.
-- `boundary` (text): what it must **not** do autonomously — the deterministic line (e.g. "Must not commit schedules autonomously; schedule commits require explicit approval"). Source: the North Star deterministic-control rules applied to this component's responsibility.
-- `checkpoint` (text): the human review/approval point and role (e.g. "Dispatcher reviews and approves the schedule").
-- `autonomy` (text): one of `reason`, `propose`, `act-within-limits` — derived from the component's documented capability, never from its name.
+- `boundary` (text): what it must **not** do autonomously — the deterministic line (e.g. "Must not commit schedules autonomously; schedule commits require explicit approval"). Source: the North Star deterministic-control rules applied to this component's responsibility. **This is always derivable (the control rules apply to every agent, reused or custom) — author it; do not leave it `TO SOURCE`.**
+- `checkpoint` (text): the human review/approval point and role (e.g. "Dispatcher reviews and approves the schedule"). Derive it from where the deterministic action sits in the process; **always author it for an agent that prepares or proposes.**
+- `autonomy` (text): one of `reason`, `propose`, `act-within-limits` — derived from the component's documented responsibility (does it only investigate/surface → `reason`; prepare a recommendation for approval → `propose`; take explicitly-authorized bounded actions → `act-within-limits`), never from its name. **Always author it.**
+
+(`inputs`, by contrast, may be `TO SOURCE` when the specific data a reused catalogue agent consumes is not in the bundled sources — that is a legitimate omission, unlike boundary/checkpoint/autonomy which are reasoned, not looked up.)
 - For a **reused** capability (`status` Reuse/Extend): `adopt` (array of text) — ordered adoption steps (validate entitlement, connect data, map outputs); `extend` (`{status, text}`) where `status` is `none`, `conditional` or `required` and `text` explains.
 - For a **net-new custom** component: `capabilities` (array of text) — key capabilities; `output` (text) — expected output. For Integration, a custom agent may carry `calls` (`{mcp, apis}`), `auth` (`{flow, status}`) and `runtime` (`{value, status}`), where `status` is `grounded` or `to-source`.
 - `icon` (text): optional icon key; omit to let the renderer choose.

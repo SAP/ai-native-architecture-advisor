@@ -8,13 +8,13 @@ The Foundation layer makes SAP data, business context, models, agent interoperab
 
 ## Ladder — 3.1 Business Context Grounding
 
-| Step | Grounding step | Example |
-|---|---|---|
-| 1 | Structured API/MCP grounding | AI retrieves current business context through released SAP APIs or MCP tools. |
-| 2a | BDC data products | Governed cross-domain business context from SAP Business Data Cloud data products. |
-| 2b | RAG with SAP services | Document Grounding, HANA Vector Engine, or HANA Knowledge Graph for document/semantic retrieval. |
+| Step | Grounding step | Example | Enables (prerequisite to reach this step) |
+|---|---|---|---|
+| 1 | Structured API/MCP grounding | AI retrieves current business context through released SAP APIs or MCP tools. | Released SAP business APIs / MCP tools over the needed operations. |
+| 2a | BDC data products | Governed cross-domain business context from SAP Business Data Cloud data products. | SAP Business Data Cloud availability and the relevant data products established. |
+| 2b | RAG with SAP services | Document Grounding, HANA Vector Engine, or HANA Knowledge Graph for document/semantic retrieval. | A document/semantic retrieval need plus a HANA Cloud vector engine / grounding service. |
 
-2a and 2b are alternatives/complements chosen by need — never a forced sequence.
+2a and 2b are alternatives/complements chosen by need — never a forced sequence. The `Grounding step` column is the "what it adds" at each rung; `Enables` is the prerequisite — author `progression.adds`/`enables` from these when Business Context Grounding is a layer's shown ladder.
 
 Explore richer business context and explain the Step 2a/2b opportunities with scenario benefits. Ask together about the business information needed, SAP Business Data Cloud/data-product availability, and relevant document sources. Follow SKILL.md's availability rule: unavailable data products belong in the progression with prerequisites, not the recommended architecture; unknown access remains an explicit question.
 

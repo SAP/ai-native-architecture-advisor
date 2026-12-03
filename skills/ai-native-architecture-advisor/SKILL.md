@@ -35,6 +35,8 @@ Ask only what the supplied context has not established and the proposed architec
 
 For discussion or review-only requests, answer in chat. When the user requests a solution proposal or brief, follow the deliverable workflow below, not just a verbal/chat summary: confirm the output location if needed, then create the Markdown and HTML. If output intent is unclear, offer the brief once the direction is established rather than extending discovery.
 
+**Ask the material landscape questions before producing the brief — even when the brief was requested directly.** A direct "give me the brief" is not licence to skip discovery and default every unresolved landscape choice to `TO SOURCE`. Before building, ask the small set of **material, askable** unknowns whose answers change the architecture and would otherwise become `TO SOURCE` placeholders — most commonly: the **target runtime (SAP BTP Cloud Foundry vs. Kyma)**, the **identity/authentication approach** (e.g. principal propagation vs. technical user), and **which business systems/APIs are available** in the landscape. Ask these together in one batch (use a structured question tool when available). Only after the user answers — or says "unknown" / declines — do unresolved ones become `TO SOURCE` / `Pending confirmation`. Reserve `TO SOURCE` for what genuinely cannot be resolved by asking (exact token scopes, a customer's internal API identifiers), never as a substitute for a question you could have asked.
+
 ## SAP design boundaries
 
 - Route every **solution-controlled LLM call**, including orchestration/routing calls, through **generative AI hub in SAP AI Core**. Consume SAP-managed embedded AI through its supported product interface; do not invent control over its internal model calls.
@@ -84,6 +86,14 @@ Before creating, editing or publishing a brief—or finding/resuming earlier pro
 
 Markdown is the source of truth. Keep prose, diagram, stack, progression and reasoning log aligned. New or materially changed proposals are **Draft**; **Accepted** requires explicit approval. Use the confirmed output location, asking only if it is missing. Generate the self-contained HTML when delivering or updating a brief; Node.js 22+ is required for publishing, not for architecture discussion or Markdown work.
 
-**Author the deep-dive fields.** When you place a component in the diagram, also populate its optional deep-dive fields (a reused capability's `role`/`adopt`/`extend`; a custom component's `capabilities`/`output`; every agent's `inputs`/`boundary`/`checkpoint`/`autonomy`; an MCP server's `exposes`/`apis`; and each layer `progression`'s per-step `adds`/`enables` and layer `gap`), per [the output contract](references/output-contract.md#optional-deep-dive-fields). Ground each from the catalogues, service directory, layer cards and North Star control rules; this is the same reasoning you already do when you choose and place a component, now written as structured fields. Apply the existing never-fabricate rule: **omit any field you cannot ground** so the renderer shows `TO SOURCE`, and never copy a value across components.
+**Author the deep-dive fields — all of them, every component.** When you place a component or a layer progression, populate its deep-dive fields (per [the output contract](references/output-contract.md#optional-deep-dive-fields)). These are **expected, not optional extras** — for a concrete use case you can almost always ground them from the catalogues, service directory, layer cards and North Star control rules, which is the same reasoning you already did to place the component. Work through this checklist so none are silently dropped:
+
+- **Every agent and assistant — reused *and* custom** — gets `role`, `inputs`, `boundary`, `checkpoint`, `autonomy`. A reused capability does not get fewer fields than a custom one; fill its responsibility set too.
+- **Reused capability** additionally: `adopt`, `extend`. **Custom component** additionally: `capabilities`, `output`.
+- **Every custom agent that reaches business systems** gets `calls` (`{mcp, apis}`), `auth` (`{flow, status}`), `runtime` (`{value, status}`) — not just the MCP server.
+- **Every MCP server** gets `exposes`, `apis`, `auth`, `runtime`, `boundary`.
+- **Every layer with a `progression`** gets per-step `adds` and `enables` (one per shown step) and a layer `gap` (`{rec, ns}`). Do not author a progression's steps/captions and then leave `adds`/`enables`/`gap` empty.
+
+Apply the existing never-fabricate rule: **omit a field only when you genuinely cannot ground it** (e.g. a customer-landscape specific like exact released APIs → `TO SOURCE`); do not leave a groundable field blank out of brevity, and never copy a value across components.
 
 Remind the user that AI can hallucinate and the proposal needs validation against current SAP documentation and their landscape before use.

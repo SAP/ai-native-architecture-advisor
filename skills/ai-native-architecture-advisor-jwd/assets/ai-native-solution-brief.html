@@ -2254,8 +2254,8 @@ SPDX-License-Identifier: Apache-2.0
       const D = model.architectureDiagram || {};
 
       const esc = escapeHtml;
-      const TOSRC = `<span class="tosrc">to&nbsp;source</span>`;
-      const TS = `<span class="to-src">TO SOURCE</span>`;
+      const TOSRC = `<span class="tosrc">To confirm</span>`;
+      const TS = `<span class="to-src">To confirm</span>`;
 
       // Flatten all component tiles with their layer + group (same grouping as
       // the arch diagram). Reads the normalized diagram, not the Markdown.
@@ -2345,10 +2345,10 @@ SPDX-License-Identifier: Apache-2.0
             <div class="rhead">
               <span class="ricon">${glyphFor(t)}</span>
               <div class="rhead-l">
-                <div class="rtitle"><span class="entry-name">${esc(t.name)}</span>${act ? `<span class="action action-reuse">${esc(act)}</span>` : `<span class="tosrc">action to source</span>`}</div>
+                <div class="rtitle"><span class="entry-name">${esc(t.name)}</span>${act ? `<span class="action action-reuse">${esc(act)}</span>` : `<span class="tosrc">status to confirm</span>`}</div>
                 <div class="rref">${esc(t.note || "")}</div>
               </div>
-              <div class="rhead-r">${url ? `<a class="dc-link" href="${esc(url)}" target="_blank" rel="noopener">SAP Discovery Center <span class="xo">↗</span></a>` : `<span class="tosrc">link to source</span>`}</div>
+              <div class="rhead-r">${url ? `<a class="dc-link" href="${esc(url)}" target="_blank" rel="noopener">SAP Discovery Center <span class="xo">↗</span></a>` : `<span class="tosrc">link to confirm</span>`}</div>
             </div>
             <div class="detail">
               ${t.role ? `<div class="detail-row"><span class="dkey">Role</span><span class="dval">${esc(t.role)}</span></div>` : ""}
@@ -2513,17 +2513,17 @@ SPDX-License-Identifier: Apache-2.0
           let authHtml;
           if (t.auth && t.auth.flow) {
             const open = !t.auth.status || /to.?source/i.test(t.auth.status);
-            authHtml = `${esc(t.auth.flow)} ${open ? `${TS} <span class="il-note">confirm the exact flow and authorization scopes.</span>` : esc(t.auth.status)}`;
+            authHtml = `${esc(t.auth.flow)} ${open ? `${TS} <span class="il-note">confirm the exact token flow and authorization scopes.</span>` : esc(t.auth.status)}`;
           } else {
-            authHtml = `${TS} confirm authentication flow and authorization scopes.`;
+            authHtml = `${TS} <span class="il-note">confirm the identity / authentication approach (principal propagation vs. technical user).</span>`;
           }
           // Runtime: {value,status}
           let runtimeHtml;
           if (t.runtime && t.runtime.value) {
             const open = !t.runtime.status || /to.?source/i.test(t.runtime.status);
-            runtimeHtml = `${esc(t.runtime.value)} ${open ? `${TS} <span class="il-note">confirm the target runtime.</span>` : esc(t.runtime.status)}`;
+            runtimeHtml = `${esc(t.runtime.value)} ${open ? `${TS} <span class="il-note">confirm the target runtime (Cloud Foundry or Kyma).</span>` : esc(t.runtime.status)}`;
           } else {
-            runtimeHtml = `${TS} <span class="il-note">confirm the target runtime.</span>`;
+            runtimeHtml = `${TS} <span class="il-note">confirm the target runtime (Cloud Foundry or Kyma).</span>`;
           }
           const boundaryHtml = t.boundary ? esc(t.boundary) : TS;
           const desc = t.role ? esc(t.role) : (t.note ? esc(t.note) : "");
