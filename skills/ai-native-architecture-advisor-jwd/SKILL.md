@@ -21,7 +21,7 @@ Help solution and enterprise architects and their business counterparts **reimag
 
 The [North Star publication](references/north-star.md) supplies the vision; layer-card numbers are the Advisor's curated progression vocabulary, not official SAP certification levels. Keep source statements distinct from recommendations. [SOURCES.md](references/SOURCES.md) records provenance and dates.
 
-> **Joule Work Desktop note.** This is the Joule-native build of the Advisor. It behaves exactly like the Claude Code / Codex build during discovery and reasoning, but it **delivers the brief through Joule's own UI** (`render_ui` cards and, on request, a persistent Space) rather than writing Markdown/HTML files to disk. There is no file output, no Node.js publisher, and no local output collection. See [Delivering the brief in Joule](#delivering-the-brief-in-joule) below — it replaces the file/publish workflow from the other build while preserving the same section structure and reasoning discipline.
+> **Joule Work Desktop note.** This is the Joule build of the Advisor. It behaves exactly like the Claude Code / Codex build during discovery and reasoning. It delivers the brief **both** through Joule's own UI (`render_ui` cards and, on request, a persistent Space) **and** as a self-contained HTML file — it writes the Markdown brief and runs the bundled Node.js publisher, same output as the other builds. See [Delivering the brief in Joule](#delivering-the-brief-in-joule) below for the hybrid cards + publish workflow.
 
 ## Shape the conversation
 
@@ -146,7 +146,7 @@ Map sections to object-list data shapes:
   node "<this-skill-folder>/scripts/publish-brief.mjs" --brief "<output-folder>/<slug>-solution-brief.md"
   ```
 
-  Omit `--open` — the Joule sandbox blocks `open`/`osascript`. The publisher writes `<slug>-solution-brief.html` beside the Markdown; tell the user the file path so they can open it manually.
+  Resolve `<this-skill-folder>` from the skill's path in the Skill Resources section of the system context (where Joule reports this skill's install location). Omit `--open` — the Joule sandbox blocks `open`/`osascript`. The publisher writes `<slug>-solution-brief.html` beside the Markdown; tell the user the file path so they can open it manually.
 - If `execute` or Node is unavailable in the session, say so and hand off the cards (and Space) as the deliverable rather than failing silently.
 
 **Status & revision discipline (unchanged from the contract).** A new or materially changed proposal is **Draft**; **Accepted** requires explicit user approval. Keep the prose, the component list, the progression and the reasoning aligned — when the direction changes, update all of them together. The decision rationale lives in a `<slug>-reasoning-log.md` beside the brief (as in the other build) and/or the conversation: confirmed facts, assumptions, recommendations versus user decisions, open questions, and bundled-source dates / validation gaps (including anything you confirmed via `web_search`). When the user asks *why*, answer from that rationale. If the user wants it persisted in Joule too, add it as a **Reasoning** card to the Space.
